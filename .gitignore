@@ -1,0 +1,25 @@
+# Python 虚拟环境
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 本地环境变量 (私密信息)
+.env
+
+# 日志文件
+*.log
+@AutomationLog.txt
+
+# 调试产物
+*.png
+*.jpg
+scratch/
+
+# IDE
+.vscode/
+.idea/
+
+# 图片文件夹
+media/
