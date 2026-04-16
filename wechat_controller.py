@@ -40,7 +40,7 @@ class WeChatController:
         
         # 激活窗口
         try:
-            # 检查窗口是否最小化（使用 WindowPattern）
+            # 检查窗口是否最小化
             try:
                 pattern = self.wechat_window.GetWindowPattern()
                 if pattern and pattern.WindowVisualState == auto.WindowVisualState.Minimized:
@@ -142,7 +142,7 @@ class WeChatController:
             if not chat_input.Exists(0):
                 chat_input = self.wechat_window.Control(searchDepth=15, ClassName="mmui::ChatInputField")
             
-            # 方案 A: ID/类名定位 (需满足在窗口下半部分的逻辑)
+            # ID/类名定位 (需满足在窗口下半部分的逻辑)
             rect = self.wechat_window.BoundingRectangle
             height = rect.bottom - rect.top
             
@@ -157,7 +157,7 @@ class WeChatController:
                     logger.warning("检测到的输入框位置异常（疑似搜索框），将切换到比例点击方案。")
 
             if not is_valid_input:
-                # 方案 B: 比例点击法 (针对 4.1.8+ 修正版)
+                # 比例点击法 (针对 4.1.8+ 修正版)
                 width = rect.right - rect.left
                 # 点击位置：横向 70%，纵向 90% (稍微下移，确保避开可能的搜索干扰)
                 target_x = int(rect.left + width * 0.7)
